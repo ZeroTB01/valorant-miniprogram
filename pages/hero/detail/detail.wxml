@@ -1,0 +1,146 @@
+<!-- pages/hero/detail/detail.wxml -->
+<view class="hero-detail-page">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载英雄信息...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-container" wx:if="{{error}}">
+    <view class="error-icon">⚠️</view>
+    <text class="error-message">{{errorMessage}}</text>
+    <button class="retry-btn" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <!-- 主要内容 -->
+  <view class="main-content" wx:if="{{!loading && !error && heroInfo}}">
+    <!-- 英雄基本信息区域 -->
+    <view class="hero-info-section">
+      <!-- 左侧：英雄大图 -->
+      <view class="hero-avatar-container">
+        <image class="hero-avatar" 
+               src="{{heroInfo.avatar}}" 
+               mode="aspectFit"
+               lazy-load />
+        <view class="avatar-overlay">
+          <view class="hero-type-badge {{heroInfo.typeClass}}">
+            {{heroInfo.typeLabel}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 右侧：英雄信息 -->
+      <view class="hero-details">
+        <view class="hero-header">
+          <text class="hero-name">{{heroInfo.heroName}}</text>
+          <text class="hero-key">{{heroInfo.heroKey}}</text>
+        </view>
+
+        <view class="hero-description">
+          <text>{{heroInfo.description}}</text>
+        </view>
+
+        <view class="hero-stats">
+          <view class="stat-item">
+            <text class="stat-label">难度等级</text>
+            <view class="difficulty-stars">
+              <text class="star {{item.filled ? 'filled' : ''}}" 
+                    wx:for="{{heroInfo.difficultyStars}}" 
+                    wx:key="index">★</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="action-buttons">
+          <button class="action-btn primary" bindtap="addToFavorites">
+            <text class="btn-icon">❤️</text>
+            <text>收藏</text>
+          </button>
+          <button class="action-btn secondary" open-type="share">
+            <text class="btn-icon">📤</text>
+            <text>分享</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 技能展示区域 -->
+    <view class="skills-section">
+      <view class="section-title">
+        <text>技能介绍</text>
+      </view>
+
+      <!-- 技能选择器 -->
+      <view class="skills-selector">
+        <view class="skill-tab {{currentSkill && currentSkill.id === item.id ? 'active' : ''}}"
+              wx:for="{{skills}}"
+              wx:key="id"
+              bindtap="switchSkill"
+              data-index="{{index}}">
+          <view class="skill-icon {{item.iconClass}}">
+            <text class="skill-hotkey">{{item.hotkey}}</text>
+          </view>
+          <text class="skill-name">{{item.skillName}}</text>
+        </view>
+      </view>
+
+      <!-- 当前技能详情 -->
+      <view class="current-skill-detail" wx:if="{{currentSkill}}">
+        <view class="skill-header">
+          <text class="skill-title">{{currentSkill.skillName}}</text>
+          <view class="skill-meta">
+            <text class="skill-cooldown" wx:if="{{currentSkill.cooldown}}">冷却: {{currentSkill.cooldown}}</text>
+            <text class="skill-cost" wx:if="{{currentSkill.cost}}">费用: {{currentSkill.cost}}</text>
+          </view>
+        </view>
+        
+        <view class="skill-description">
+          <text>{{currentSkill.description}}</text>
+        </view>
+      </view>
+
+      <!-- 视频演示区域 -->
+      <view class="video-section">
+        <view class="video-header">
+          <text class="video-title">技能演示</text>
+          <text class="video-subtitle" wx:if="{{currentSkill}}">{{currentSkill.skillName}}</text>
+        </view>
+
+        <view class="video-container">
+          <!-- 视频加载状态 -->
+          <view class="video-loading" wx:if="{{loadingVideo}}">
+            <view class="loading-spinner small"></view>
+            <text>加载视频中...</text>
+          </view>
+
+          <!-- 视频播放器 -->
+          <video wx:if="{{!loadingVideo && currentSkill}}"
+                 id="heroVideo" 
+                 class="skill-video"
+                 src="{{currentSkill.videoUrl || '/assets/videos/demo.mp4'}}"
+                 poster="{{currentSkill.videoPoster || currentSkill.skillIcon}}"
+                 bindloadeddata="onVideoLoad"
+                 binderror="onVideoError"
+                 controls
+                 show-fullscreen-btn
+                 show-play-btn
+                 show-center-play-btn>
+          </video>
+
+          <!-- 视频占位符 -->
+          <view class="video-placeholder" wx:if="{{!loadingVideo && !currentSkill}}">
+            <text class="placeholder-icon">🎬</text>
+            <text class="placeholder-text">选择技能查看演示视频</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回顶部按钮 -->
+  <view class="back-to-top" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+</view>

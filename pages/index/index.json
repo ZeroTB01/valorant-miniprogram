@@ -1,0 +1,16 @@
+{
+  "navigationBarTitleText": "Valorant小助手",
+  "navigationBarBackgroundColor": "#0F1419",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#0F1419",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50,
+  "backgroundColorTop": "#0F1419",
+  "backgroundColorBottom": "#0F1419",
+  "usingComponents": {},
+  "style": "v2",
+  "singlePage": {
+    "navigationBarFit": "float"
+  }
+}

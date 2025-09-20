@@ -1,0 +1,258 @@
+<!-- pages/content/detail/detail.wxml -->
+<view class="content-detail-page">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载视频...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-container" wx:if="{{error}}">
+    <view class="error-icon">⚠️</view>
+    <text class="error-message">{{errorMessage}}</text>
+    <button class="retry-btn" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <!-- 主要内容 -->
+  <view class="main-content" wx:if="{{!loading && !error && contentInfo}}">
+    
+    <!-- 视频播放器区域 -->
+    <view class="video-section">
+      <video wx:if="{{contentInfo.contentType === 'video'}}"
+             id="contentVideo"
+             class="video-player"
+             src="{{contentInfo.videoUrl}}"
+             poster="{{contentInfo.coverImage}}"
+             controls
+             show-fullscreen-btn
+             show-play-btn
+             show-center-play-btn
+             show-loading
+             bindplay="onVideoPlay"
+             bindpause="onVideoPause"
+             bindtimeupdate="onVideoTimeUpdate"
+             bindended="onVideoEnded"
+             bindloadeddata="onVideoLoadedData"
+             binderror="onVideoError"
+             bindfullscreenchange="onVideoFullscreenChange">
+      </video>
+      
+      <!-- 图文内容封面 -->
+      <view class="content-cover" wx:if="{{contentInfo.contentType !== 'video'}}">
+        <image class="cover-image" 
+               src="{{contentInfo.coverImage}}" 
+               mode="aspectFit" />
+      </view>
+
+      <!-- 播放器控制栏 -->
+      <view class="video-controls" wx:if="{{contentInfo.contentType === 'video'}}">
+        <view class="progress-info">
+          <text class="time-text">{{formatTime(currentTime)}} / {{formatTime(duration)}}</text>
+          <text class="progress-text">{{playProgress.toFixed(1)}}%</text>
+        </view>
+        
+        <view class="control-buttons">
+          <button class="control-btn" bindtap="changePlaybackRate">
+            {{playbackRate}}x
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 内容信息区域 -->
+    <view class="content-info-section">
+      <!-- 标题和基本信息 -->
+      <view class="content-header">
+        <text class="content-title">{{contentInfo.title}}</text>
+        
+        <view class="content-meta">
+          <view class="meta-item">
+            <text class="meta-icon">👁️</text>
+            <text class="meta-text">{{formatNumber(contentInfo.viewCount)}}次观看</text>
+          </view>
+          
+          <view class="meta-item">
+            <text class="meta-icon">👍</text>
+            <text class="meta-text">{{formatNumber(contentInfo.likeCount)}}</text>
+          </view>
+          
+          <view class="meta-item">
+            <text class="meta-icon">⭐</text>
+            <text class="meta-text">{{formatNumber(contentInfo.collectCount)}}收藏</text>
+          </view>
+          
+          <view class="meta-item" wx:if="{{contentInfo.videoDuration}}">
+            <text class="meta-icon">⏱️</text>
+            <text class="meta-text">{{formatTime(contentInfo.videoDuration)}}</text>
+          </view>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="action-buttons">
+          <button class="action-btn {{isFavorited ? 'favorited' : ''}}" bindtap="toggleFavorite">
+            <text class="btn-icon">{{isFavorited ? '❤️' : '🤍'}}</text>
+            <text class="btn-text">{{isFavorited ? '已收藏' : '收藏'}}</text>
+          </button>
+          
+          <button class="action-btn {{isLiked ? 'liked' : ''}}" bindtap="toggleLike">
+            <text class="btn-icon">{{isLiked ? '👍' : '👍🏻'}}</text>
+            <text class="btn-text">{{isLiked ? '已赞' : '点赞'}}</text>
+          </button>
+          
+          <button class="action-btn" open-type="share">
+            <text class="btn-icon">📤</text>
+            <text class="btn-text">分享</text>
+          </button>
+        </view>
+      </view>
+
+      <!-- 内容描述 -->
+      <view class="content-description" wx:if="{{contentInfo.description}}">
+        <text class="description-text">{{contentInfo.description}}</text>
+      </view>
+
+      <!-- 标签 -->
+      <view class="content-tags" wx:if="{{tags.length > 0}}">
+        <text class="tag-item" wx:for="{{tags}}" wx:key="index">#{{item}}</text>
+      </view>
+
+      <!-- 相关数据 -->
+      <view class="related-data" wx:if="{{relatedData}}">
+        <view class="related-item" wx:if="{{relatedData.hero}}" bindtap="viewHeroDetail">
+          <text class="related-label">相关英雄：</text>
+          <text class="related-value">{{relatedData.hero.heroName}}</text>
+          <text class="related-arrow">→</text>
+        </view>
+        
+        <view class="related-item" wx:if="{{relatedData.map}}" bindtap="viewMapDetail">
+          <text class="related-label">相关地图：</text>
+          <text class="related-value">{{relatedData.map.mapName}}</text>
+          <text class="related-arrow">→</text>
+        </view>
+        
+        <view class="related-item" wx:if="{{relatedData.position}}">
+          <text class="related-label">相关点位：</text>
+          <text class="related-value">{{relatedData.position.positionName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作者信息区域 -->
+    <view class="author-section" wx:if="{{author}}">
+      <view class="author-info" bindtap="viewAuthor">
+        <image class="author-avatar" 
+               src="{{author.avatar}}" 
+               mode="aspectFill" />
+        
+        <view class="author-details">
+          <text class="author-name">{{author.nickname || author.username}}</text>
+          <text class="author-username">@{{author.username}}</text>
+        </view>
+        
+        <text class="follow-btn">关注</text>
+      </view>
+    </view>
+
+    <!-- 图文内容正文 -->
+    <view class="content-body" wx:if="{{contentInfo.contentType !== 'video' && contentInfo.contentBody}}">
+      <rich-text class="rich-content" nodes="{{contentInfo.contentBody}}"></rich-text>
+    </view>
+
+    <!-- 相关推荐区域 -->
+    <view class="related-section">
+      <view class="section-title">
+        <text>相关推荐</text>
+        <text class="count-badge" wx:if="{{relatedContents.length > 0}}">{{relatedContents.length}}</text>
+      </view>
+
+      <!-- 加载中 -->
+      <view class="loading-related" wx:if="{{loadingRelated}}">
+        <view class="loading-spinner small"></view>
+        <text>加载推荐中...</text>
+      </view>
+
+      <!-- 推荐内容列表 -->
+      <view class="related-list" wx:if="{{!loadingRelated && relatedContents.length > 0}}">
+        <view class="related-content-item" 
+              wx:for="{{relatedContents}}" 
+              wx:key="id"
+              bindtap="viewRelatedContent"
+              data-id="{{item.id}}">
+          
+          <view class="related-cover-container">
+            <image class="related-cover" 
+                   src="{{item.coverImage}}" 
+                   mode="aspectFill" />
+            
+            <!-- 视频时长 -->
+            <view class="duration-badge" wx:if="{{item.videoDuration}}">
+              {{formatTime(item.videoDuration)}}
+            </view>
+            
+            <!-- 内容类型图标 -->
+            <view class="content-type-icon">
+              {{item.contentType === 'video' ? '🎬' : '📄'}}
+            </view>
+          </view>
+
+          <view class="related-info">
+            <text class="related-title">{{item.title}}</text>
+            
+            <view class="related-meta">
+              <text class="related-views">{{formatNumber(item.viewCount)}}次观看</text>
+              <text class="related-author" wx:if="{{item.author}}">{{item.author}}</text>
+            </view>
+            
+            <!-- 推荐理由 -->
+            <view class="recommend-reason" wx:if="{{item.reason}}">
+              <text class="reason-text">{{item.reason}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-related" wx:if="{{!loadingRelated && relatedContents.length === 0}}">
+        <text class="empty-icon">📺</text>
+        <text class="empty-text">暂无相关推荐</text>
+      </view>
+    </view>
+
+    <!-- 评论区域（预留） -->
+    <view class="comments-section" wx:if="{{showComments}}">
+      <view class="section-title">
+        <text>评论</text>
+        <text class="count-badge">0</text>
+      </view>
+      
+      <view class="comment-placeholder">
+        <text class="placeholder-text">评论功能开发中...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="back-button" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+
+  <!-- 底部操作栏（固定） -->
+  <view class="bottom-toolbar" wx:if="{{!loading && !error}}">
+    <view class="toolbar-left">
+      <button class="toolbar-btn" bindtap="toggleFavorite">
+        <text class="toolbar-icon">{{isFavorited ? '❤️' : '🤍'}}</text>
+      </button>
+      
+      <button class="toolbar-btn" bindtap="toggleLike">
+        <text class="toolbar-icon">{{isLiked ? '👍' : '👍🏻'}}</text>
+      </button>
+    </view>
+    
+    <view class="toolbar-right">
+      <button class="toolbar-btn share-btn" open-type="share">
+        <text class="toolbar-icon">📤</text>
+        <text class="toolbar-text">分享</text>
+      </button>
+    </view>
+  </view>
+</view> 

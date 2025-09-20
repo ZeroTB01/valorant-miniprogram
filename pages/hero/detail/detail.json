@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "英雄详情",
+  "navigationBarBackgroundColor": "#0F1419",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#0F1419",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 50,
+  "backgroundColorTop": "#0F1419",
+  "backgroundColorBottom": "#1E2328",
+  "usingComponents": {},
+  "style": "v2",
+  "disableScroll": false
+}

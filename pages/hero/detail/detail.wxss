@@ -1,0 +1,545 @@
+/* pages/hero/detail/detail.wxss */
+
+.hero-detail-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0F1419 0%, #1E2328 100%);
+  color: #ECECEC;
+  position: relative;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 32rpx;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid #3C4043;
+  border-top: 6rpx solid #FF4654;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-spinner.small {
+  width: 60rpx;
+  height: 60rpx;
+  border-width: 4rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 错误状态 */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 32rpx;
+  padding: 0 60rpx;
+}
+
+.error-icon {
+  font-size: 120rpx;
+}
+
+.error-message {
+  font-size: 32rpx;
+  color: #999;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.retry-btn {
+  background: #FF4654;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 24rpx 48rpx;
+  font-size: 28rpx;
+}
+
+/* 主要内容 */
+.main-content {
+  padding: 32rpx;
+  padding-bottom: 120rpx;
+}
+
+/* 英雄信息区域 */
+.hero-info-section {
+  display: flex;
+  gap: 32rpx;
+  margin-bottom: 48rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  backdrop-filter: blur(10px);
+}
+
+.hero-avatar-container {
+  flex: 0 0 280rpx;
+  position: relative;
+}
+
+.hero-avatar {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(45deg, #2A2D31, #3C4043);
+}
+
+.avatar-overlay {
+  position: absolute;
+  bottom: 16rpx;
+  left: 16rpx;
+  right: 16rpx;
+}
+
+.hero-type-badge {
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.hero-type-duelist { border: 2rpx solid #FF6B6B; }
+.hero-type-sentinel { border: 2rpx solid #4ECDC4; }
+.hero-type-controller { border: 2rpx solid #45B7D1; }
+.hero-type-initiator { border: 2rpx solid #FFA07A; }
+
+.hero-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.hero-name {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FF4654;
+  line-height: 1.2;
+}
+
+.hero-key {
+  font-size: 24rpx;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+}
+
+.hero-description {
+  color: #CCCCCC;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #999;
+  min-width: 120rpx;
+}
+
+.difficulty-stars {
+  display: flex;
+  gap: 4rpx;
+}
+
+.star {
+  font-size: 28rpx;
+  color: #3C4043;
+  transition: color 0.3s ease;
+}
+
+.star.filled {
+  color: #FFD700;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  width: 150px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  border: none;
+  flex: 1;
+  justify-content: center;
+}
+
+.action-btn.primary {
+  background: #FF4654;
+  color: white;
+}
+
+.action-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ECECEC;
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-icon {
+  font-size: 28rpx;
+}
+
+/* 技能区域 */
+.skills-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ECECEC;
+  margin-bottom: 8rpx;
+}
+
+/* 技能选择器 */
+.skills-selector {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  overflow-x: auto;
+}
+
+.skill-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  min-width: 120rpx;
+  cursor: pointer;
+}
+
+.skill-tab.active {
+  background: rgba(255, 70, 84, 0.2);
+  border-color: #FF4654;
+  transform: translateY(-4rpx);
+}
+
+.skill-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(45deg, #2A2D31, #3C4043);
+  position: relative;
+}
+
+.skill-c { background: linear-gradient(45deg, #4A90E2, #357ABD); }
+.skill-q { background: linear-gradient(45deg, #7ED321, #5BA700); }
+.skill-e { background: linear-gradient(45deg, #F5A623, #D68400); }
+.skill-x { background: linear-gradient(45deg, #D0021B, #9F0000); }
+
+.skill-hotkey {
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.skill-name {
+  font-size: 22rpx;
+  color: #CCCCCC;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* 当前技能详情 */
+.current-skill-detail {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  padding: 32rpx;
+  border-left: 6rpx solid #FF4654;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.skill-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF4654;
+}
+
+.skill-meta {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.skill-cooldown,
+.skill-cost {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #CCCCCC;
+}
+
+.skill-description {
+  color: #CCCCCC;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 视频区域 */
+.video-section {
+  margin-top: 24rpx;
+}
+
+.video-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.video-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ECECEC;
+}
+
+.video-subtitle {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.video-container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  overflow: hidden;
+  position: relative;
+  min-height: 360rpx;
+}
+
+.video-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 360rpx;
+  gap: 16rpx;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.skill-video {
+  width: 100%;
+  height: 360rpx;
+  background: #000;
+}
+
+.video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 360rpx;
+  gap: 16rpx;
+  color: #666;
+}
+
+.placeholder-icon {
+  font-size: 80rpx;
+}
+
+.placeholder-text {
+  font-size: 28rpx;
+}
+
+/* 返回按钮 */
+.back-to-top {
+  position: fixed;
+  top: 120rpx;
+  left: 32rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.back-to-top:active {
+  transform: scale(0.95);
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.back-icon {
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 响应式适配 */
+@media (max-width: 768rpx) {
+  .hero-info-section {
+    flex-direction: column;
+    gap: 24rpx;
+  }
+  
+  .hero-avatar-container {
+    flex: none;
+    align-self: center;
+  }
+  
+  .hero-avatar {
+    width: 240rpx;
+    height: 300rpx;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .skills-selector {
+    justify-content: space-between;
+  }
+  
+  .skill-tab {
+    min-width: 100rpx;
+  }
+  
+  .skill-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 深色主题适配 */
+@media (prefers-color-scheme: dark) {
+  .hero-detail-page {
+    background: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);
+  }
+  
+  .hero-info-section,
+  .current-skill-detail,
+  .video-container {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  
+  .skills-selector {
+    background: rgba(255, 255, 255, 0.03);
+  }
+}
+
+/* 动画效果 */
+.hero-avatar {
+  transition: transform 0.3s ease;
+}
+
+.hero-avatar:active {
+  transform: scale(1.05);
+}
+
+.skill-tab {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skill-tab:active {
+  transform: translateY(-2rpx) scale(0.98);
+}
+
+.current-skill-detail {
+  animation: slideInUp 0.4s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.video-container {
+  transition: all 0.3s ease;
+}
+
+.skill-video {
+  transition: opacity 0.3s ease;
+}
+
+/* 骨架屏动画 */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200rpx 0;
+  }
+  100% {
+    background-position: calc(200rpx + 100%) 0;
+  }
+}
+
+.skeleton-item {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 37%, #f0f0f0 63%);
+  background-size: 400rpx 100%;
+  animation: skeleton-loading 1.4s ease-in-out infinite;
+}

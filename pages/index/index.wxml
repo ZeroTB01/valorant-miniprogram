@@ -1,0 +1,161 @@
+<!-- pages/index/index.wxml -->
+<view class="index-page">
+  <!-- 顶部搜索栏 -->
+  <!-- <view class="search-header">
+    <view class="search-box" bindtap="goToSearch">
+      <icon type="search" size="16" color="#999" />
+      <text class="search-placeholder">搜索英雄、地图、武器...</text>
+    </view>
+  </view> -->
+
+  <!-- 最近查看 -->
+  <!-- <view class="recent-section" wx:if="{{recentViews.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近查看</text>
+      <text class="view-all" bindtap="viewAll" data-type="recent">查看全部</text>
+    </view>
+    <scroll-view class="recent-list" scroll-x>
+      <view class="recent-item" 
+            wx:for="{{recentViews}}" 
+            wx:key="index"
+            bindtap="goToDetail"
+            data-type="{{item.type}}"
+            data-id="{{item.id}}"
+            data-data="{{item}}">
+        <image class="recent-image" 
+               src="{{item.image}}" 
+               mode="aspectFill"
+               lazy-load />
+        <text class="recent-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view> -->
+
+  <!-- 分类切换 -->
+  <view class="category-tabs">
+    <view class="tabs-container">
+      <view class="tab-item {{currentCategory === item.key ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="key"
+            bindtap="switchCategory"
+            data-category="{{item.key}}">
+        <text class="tab-text">{{item.name}}</text>
+        <view class="tab-indicator" wx:if="{{currentCategory === item.key}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-area">
+    <!-- 骨架屏 -->
+    <view class="skeleton-container" wx:if="{{showSkeleton}}">
+      <view class="skeleton-grid">
+        <view class="skeleton-item" wx:for="{{6}}" wx:key="index">
+          <view class="skeleton-image"></view>
+          <view class="skeleton-text"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 英雄列表 -->
+    <view class="hero-container" hidden="{{currentCategory !== 'hero'}}">
+    <!-- 英雄类型筛选 -->
+      <view class="filter-tabs">
+        <view class="filter-tab {{currentHeroType === item.key ? 'active' : ''}}"
+              wx:for="{{heroTypes}}"
+              wx:key="key"
+              bindtap="switchHeroType"
+              data-type="{{item.key}}">
+          {{item.name}}
+        </view>
+      </view>
+      <view class="grid-container">
+        <view class="hero-item" 
+              wx:for="{{filteredHeroList}}" 
+              wx:key="id"
+              bindtap="goToDetail"
+              data-type="hero"
+              data-id="{{item.id}}"
+              data-data="{{item}}">
+          <view class="hero-image-wrapper">
+            <image class="hero-image" 
+                   src="{{item.avatar}}" 
+                   mode="widthFix"
+                   lazy-load />
+            <view class="hero-type-tag {{item.typeClass}}">
+              {{item.typeLabel}}
+            </view>
+          </view>
+          <text class="hero-name">{{item.heroName}}</text>
+        </view>
+      </view>
+    
+    </view>
+
+    <!-- 地图列表 -->
+    <view class="map-container" hidden="{{currentCategory !== 'map'}}">
+      <view class="map-grid">
+        <view class="map-item" 
+              wx:for="{{mapList}}" 
+              wx:key="id"
+              bindtap="goToDetail"
+              data-type="map"
+              data-id="{{item.id}}"
+              data-data="{{item}}">
+          <view class="map-image-wrapper">
+            <image class="map-image" 
+                   src="{{item.minimapUrl}}" 
+                   mode="aspectFill"
+                   lazy-load />
+            <view class="map-overlay">
+              <text class="map-name">{{item.mapName}}</text>
+              <text class="map-key">{{item.mapKey}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+
+    </view>
+
+    <!-- 武器列表 -->
+    <view class="weapon-container" hidden="{{currentCategory !== 'weapon'}}">
+      <!-- 武器类型筛选 -->
+      <view class="filter-tabs">
+        <view class="filter-tab {{currentWeaponType === item.key ? 'active' : ''}}"
+              wx:for="{{weaponTypes}}"
+              wx:key="key"
+              bindtap="switchWeaponType"
+              data-type="{{item.key}}">
+          {{item.name}}
+        </view>
+      </view>
+      
+      <view class="weapon-grid">
+        <view class="weapon-item" 
+              wx:for="{{filteredWeaponList}}" 
+              wx:key="id"
+              bindtap="goToDetail"
+              data-type="weapon"
+              data-id="{{item.id}}"
+              data-data="{{item}}">
+          <view class="weapon-image-wrapper">
+            <image class="weapon-image" 
+                   src="{{item.imageUrl}}" 
+                   mode="aspectFit"
+                   lazy-load />
+          </view>
+          <text class="weapon-name">{{item.weaponName}}</text>
+          <text class="weapon-price">¥{{item.price}}</text>
+        </view>
+      </view>
+      
+
+    </view>
+  </view>
+
+  <!-- 加载提示 -->
+  <view class="loading-tip" wx:if="{{loading[currentCategory]}}">
+    <text>正在加载...</text>
+  </view>
+</view>

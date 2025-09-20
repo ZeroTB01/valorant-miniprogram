@@ -1,0 +1,272 @@
+<!-- pages/map/detail/detail.wxml -->
+<view class="map-detail-page">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载地图信息...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-container" wx:if="{{error}}">
+    <view class="error-icon">⚠️</view>
+    <text class="error-message">{{errorMessage}}</text>
+    <button class="retry-btn" bindtap="retryLoad">重新加载</button>
+  </view>
+
+  <!-- 主要内容 -->
+  <view class="main-content" wx:if="{{!loading && !error && mapInfo}}">
+    
+    <!-- 地图基本信息区域 -->
+    <view class="map-info-section">
+      <view class="map-header">
+        <view class="map-title-area">
+          <text class="map-name">{{mapInfo.mapName}}</text>
+          <text class="map-key">{{mapInfo.mapKey}}</text>
+        </view>
+        
+        <!-- 操作按钮 -->
+        <view class="action-buttons">
+          <button class="action-btn primary" bindtap="addToFavorites">
+            <text class="btn-icon">❤️</text>
+          </button>
+          <button class="action-btn secondary" open-type="share">
+            <text class="btn-icon">📤</text>
+          </button>
+        </view>
+      </view>
+
+      <view class="map-description" wx:if="{{mapInfo.description}}">
+        <text>{{mapInfo.description}}</text>
+      </view>
+
+      <!-- 地图统计信息 -->
+      <view class="map-stats" wx:if="{{positionStats}}">
+        <view class="stat-card">
+          <text class="stat-number">{{positionStats.total}}</text>
+          <text class="stat-label">总点位</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-number">{{positionStats.attack}}</text>
+          <text class="stat-label">进攻点位</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-number">{{positionStats.defense}}</text>
+          <text class="stat-label">防守点位</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 交互式地图区域 -->
+    <view class="interactive-map-section">
+      <view class="section-header">
+        <text class="section-title">地图概览</text>
+        <button class="reset-btn" bindtap="resetMapView">重置视图</button>
+      </view>
+
+      <view class="map-container">
+        <movable-area class="map-movable-area">
+          <movable-view 
+            class="map-movable-view"
+            direction="all"
+            scale="true"
+            scale-min="0.5"
+            scale-max="3"
+            scale-value="{{mapScale}}"
+            x="{{mapX}}"
+            y="{{mapY}}"
+            bindscale="onMapScale"
+            bindchange="onMapMove">
+            <image 
+              class="map-overview" 
+              src="{{mapInfo.overview || mapInfo.minimap}}" 
+              mode="widthFix"
+              lazy-load />
+            
+            <!-- 点位标记点（可以后续添加） -->
+            <view class="position-markers" wx:if="{{filteredPositions.length > 0}}">
+              <view class="position-marker" 
+                    wx:for="{{filteredPositions}}" 
+                    wx:key="id"
+                    style="background-color: {{item.typeColor}};"
+                    bindtap="viewPositionDetail"
+                    data-id="{{item.id}}"
+                    data-position="{{item}}">
+                <text class="marker-text">{{item.site}}</text>
+              </view>
+            </view>
+          </movable-view>
+        </movable-area>
+        
+        <!-- 地图控制说明 -->
+        <view class="map-controls-tip">
+          <text>💡 双指缩放 | 拖拽移动</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 筛选器区域 -->
+    <view class="filter-section">
+      <view class="filter-header" bindtap="toggleFilter">
+        <text class="filter-title">点位筛选</text>
+        <text class="filter-toggle">{{showFilter ? '收起' : '展开'}} {{showFilter ? '▲' : '▼'}}</text>
+      </view>
+
+      <view class="filter-content" wx:if="{{showFilter}}">
+        <!-- 攻防方筛选 -->
+        <view class="filter-group">
+          <text class="filter-label">攻防方</text>
+          <view class="filter-tabs">
+            <view class="filter-tab {{currentSide === item.key ? 'active' : ''}}"
+                  wx:for="{{sides}}"
+                  wx:key="key"
+                  style="border-color: {{item.color}}; {{currentSide === item.key ? 'background-color: ' + item.color + '20;' : ''}}"
+                  bindtap="switchSide"
+                  data-side="{{item.key}}">
+              <text class="tab-icon">{{item.icon}}</text>
+              <text class="tab-text">{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 站点筛选 -->
+        <view class="filter-group" wx:if="{{sites.length > 1}}">
+          <text class="filter-label">站点</text>
+          <view class="filter-tabs">
+            <view class="filter-tab {{currentSite === item.key ? 'active' : ''}}"
+                  wx:for="{{sites}}"
+                  wx:key="key"
+                  style="border-color: {{item.color}}; {{currentSite === item.key ? 'background-color: ' + item.color + '20;' : ''}}"
+                  bindtap="switchSite"
+                  data-site="{{item.key}}">
+              <text class="tab-text">{{item.name}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 英雄筛选 -->
+        <view class="filter-group">
+          <text class="filter-label">英雄</text>
+          <scroll-view class="hero-filter-scroll" scroll-x>
+            <view class="hero-filter-item {{currentHero === item.key ? 'active' : ''}}"
+                  wx:for="{{heroes}}"
+                  wx:key="key"
+                  bindtap="switchHero"
+                  data-hero="{{item.key}}">
+              <image class="hero-avatar-small" src="{{item.avatar}}" mode="aspectFill" />
+              <text class="hero-name-small">{{item.name}}</text>
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 点位列表区域 -->
+    <view class="positions-section">
+      <view class="section-header">
+        <text class="section-title">
+          点位列表 
+          <text class="position-count" wx:if="{{filteredPositions.length > 0}}">
+            ({{filteredPositions.length}})
+          </text>
+        </text>
+      </view>
+
+      <!-- 加载中 -->
+      <view class="loading-positions" wx:if="{{loadingPositions}}">
+        <view class="loading-spinner small"></view>
+        <text>加载点位中...</text>
+      </view>
+
+      <!-- 点位列表 -->
+      <view class="positions-list" wx:if="{{!loadingPositions}}">
+        <view class="position-item" 
+              wx:for="{{filteredPositions}}" 
+              wx:key="id"
+              bindtap="viewPositionDetail"
+              data-id="{{item.id}}"
+              data-position="{{item}}">
+          
+          <view class="position-image-container">
+            <image class="position-image" 
+                   src="{{item.setupImage}}" 
+                   mode="aspectFill"
+                   lazy-load />
+            <view class="position-type-badge" style="background-color: {{item.typeColor}};">
+              {{item.positionType}}
+            </view>
+          </view>
+
+          <view class="position-info">
+            <view class="position-header">
+              <text class="position-name">{{item.positionName}}</text>
+              <view class="position-site" style="background-color: {{item.site === 'A' ? '#FF6B6B' : item.site === 'B' ? '#4ECDC4' : '#45B7D1'}};">
+                {{item.site}}点
+              </view>
+            </view>
+
+            <view class="position-meta">
+              <view class="difficulty-stars">
+                <text class="star {{item.filled ? 'filled' : ''}}" 
+                      wx:for="{{item.difficultyStars}}" 
+                      wx:key="index"
+                      wx:for-item="star">★</text>
+              </view>
+              <text class="view-count">{{item.viewCount}}次观看</text>
+            </view>
+
+            <view class="position-description">
+              <text>{{item.description}}</text>
+            </view>
+
+            <view class="position-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+              <text class="tag" wx:for="{{item.tags}}" wx:key="index">#{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-positions" wx:if="{{!loadingPositions && filteredPositions.length === 0}}">
+        <text class="empty-icon">📍</text>
+        <text class="empty-text">暂无符合条件的点位</text>
+        <text class="empty-tip">试试调整筛选条件</text>
+      </view>
+    </view>
+
+    <!-- 热门英雄区域 -->
+    <view class="popular-heroes-section" wx:if="{{popularHeroes.length > 0}}">
+      <view class="section-title">该地图热门英雄</view>
+      <scroll-view class="heroes-scroll" scroll-x>
+        <view class="hero-item" 
+              wx:for="{{popularHeroes}}" 
+              wx:key="heroId"
+              bindtap="switchHero"
+              data-hero="{{item.heroId}}">
+          <image class="hero-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <text class="hero-name">{{item.heroName}}</text>
+          <text class="position-count">{{item.positionCount}}个点位</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 点位详情弹窗 -->
+  <view class="position-modal" wx:if="{{selectedPosition}}" bindtap="closePositionDetail">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">{{selectedPosition.positionName}}</text>
+        <text class="modal-close" bindtap="closePositionDetail">✕</text>
+      </view>
+      
+      <view class="modal-body">
+        <image class="modal-image" src="{{selectedPosition.setupImage}}" mode="aspectFit" />
+        <text class="modal-description">{{selectedPosition.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="back-to-top" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+</view>

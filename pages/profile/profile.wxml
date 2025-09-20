@@ -1,0 +1,151 @@
+<!-- pages/profile/profile.wxml -->
+<view class="profile-page">
+  <!-- 用户信息区域 -->
+  <view class="user-section">
+    <!-- 未登录状态 -->
+    <view class="login-box" wx:if="{{!isLogin}}">
+      <image src="/assets/images/logo.png" class="app-logo" />
+      <text class="login-title">欢迎使用Valorant小助手</text>
+      <text class="login-desc">登录后可以收藏内容、同步浏览记录</text>
+      
+      <button class="btn btn-primary btn-block" 
+              bindtap="wxLogin"
+              loading="{{loading}}">
+        <image src="/assets/icons/wechat.png" class="btn-icon" />
+        <text>微信快速登录</text>
+      </button>
+      
+      <button class="btn btn-ghost btn-block mt-sm" 
+              bindtap="guestLogin"
+              loading="{{loading}}">
+        游客模式浏览
+      </button>
+    </view>
+    
+    <!-- 已登录状态 -->
+    <view class="user-info" wx:else>
+      <view class="user-header">
+        <image class="user-avatar" src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}" />
+        <view class="user-detail">
+          <view class="user-name">
+            {{userInfo.nickname || userInfo.username}}
+            <view class="guest-tag" wx:if="{{isGuest}}">游客</view>
+          </view>
+          <text class="user-id">ID: {{userInfo.id}}</text>
+        </view>
+        <view class="edit-btn" bindtap="editProfile" wx:if="{{!isGuest}}">
+          <text>编辑</text>
+        </view>
+      </view>
+      
+      <!-- 统计数据 -->
+      <view class="statistics-grid">
+        <view class="stat-item" bindtap="onMenuTap" data-item="{{menuItems[0]}}">
+          <text class="stat-value">{{statistics.favoriteCount}}</text>
+          <text class="stat-label">收藏</text>
+        </view>
+        <view class="stat-item" bindtap="onMenuTap" data-item="{{menuItems[1]}}">
+          <text class="stat-value">{{statistics.historyCount}}</text>
+          <text class="stat-label">历史</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{statistics.todayViews}}</text>
+          <text class="stat-label">今日</text>
+        </view>
+      </view>
+      
+      <!-- 游客提示 -->
+      <view class="guest-tip" wx:if="{{isGuest}}">
+        <text>游客模式部分功能受限，建议您</text>
+        <text class="link" bindtap="wxLogin">使用微信登录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收藏夹快速入口 -->
+  <view class="folder-section" wx:if="{{isLogin && !isGuest && favoriteFolders.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">我的收藏夹</text>
+      <text class="view-all" bindtap="onMenuTap" data-item="{{menuItems[0]}}">查看全部</text>
+    </view>
+    <scroll-view class="folder-list" scroll-x>
+      <view class="folder-item" 
+            wx:for="{{favoriteFolders}}" 
+            wx:key="folderName"
+            data-folder="{{item.folderName}}"
+            bindtap="goToFavoriteFolder">
+        <view class="folder-icon">
+          <image src="/assets/icons/folder.png" />
+        </view>
+        <text class="folder-name">{{item.folderName}}</text>
+        <text class="folder-count">{{item.count}}个</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" 
+          wx:for="{{menuItems}}" 
+          wx:key="title"
+          bindtap="onMenuTap"
+          data-item="{{item}}">
+      <view class="menu-left">
+        <image class="menu-icon" src="{{item.icon}}" />
+        <view class="menu-info">
+          <text class="menu-title">{{item.title}}</text>
+          <text class="menu-desc">{{item.desc}}</text>
+        </view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 设置选项 -->
+  <view class="settings-section" wx:if="{{isLogin}}">
+    <view class="section-title">设置</view>
+    
+    <view class="setting-item" wx:if="{{!isGuest}}">
+      <text class="setting-label">接收通知</text>
+      <switch class="setting-switch" 
+              checked="{{settings.enableNotification}}"
+              bindchange="onSettingChange"
+              data-key="enableNotification" />
+    </view>
+    
+    <view class="setting-item">
+      <text class="setting-label">自动播放视频</text>
+      <switch class="setting-switch" 
+              checked="{{settings.autoPlayVideo}}"
+              bindchange="onSettingChange"
+              data-key="autoPlayVideo" />
+    </view>
+    
+    <view class="setting-item">
+      <text class="setting-label">图片质量</text>
+      <picker class="setting-picker" 
+              mode="selector"
+              range="{{['高清', '标准', '省流量']}}"
+              value="{{settings.imageQuality === 'high' ? 0 : settings.imageQuality === 'normal' ? 1 : 2}}"
+              bindchange="onImageQualityChange">
+        <view class="picker-value">
+          {{settings.imageQuality === 'high' ? '高清' : settings.imageQuality === 'normal' ? '标准' : '省流量'}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{isLogin}}">
+    <button class="btn btn-outline btn-block" bindtap="logout">
+      {{isGuest ? '退出游客模式' : '退出登录'}}
+    </button>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>Valorant小助手 v1.0.0</text>
+    <text class="copyright">© 2025 All Rights Reserved</text>
+  </view>
+</view>

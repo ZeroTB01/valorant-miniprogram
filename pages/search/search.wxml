@@ -1,0 +1,268 @@
+<!-- pages/search/search.wxml -->
+<view class="create-page">
+  <!-- 顶部导航栏 -->
+  <view class="page-header">
+    <view class="header-left">
+      <text class="back-btn" bindtap="goBack">
+        {{currentStep === 'map' ? '✕' : '←'}}
+      </text>
+    </view>
+    
+    <view class="header-center">
+      <text class="page-title">创建攻略</text>
+    </view>
+    
+    <view class="header-right">
+      <text class="reset-btn" bindtap="resetFilter" wx:if="{{selectedMap}}">重置</text>
+    </view>
+  </view>
+
+  <!-- 进度指示器 -->
+  <view class="progress-indicator">
+    <view class="step-item {{currentStep === 'map' ? 'active' : selectedMap ? 'completed' : ''}}">
+      <view class="step-circle">1</view>
+      <text class="step-text">选择地图</text>
+    </view>
+    
+    <view class="step-line {{selectedMap ? 'active' : ''}}"></view>
+    
+    <view class="step-item {{currentStep === 'hero' ? 'active' : selectedHero ? 'completed' : ''}}">
+      <view class="step-circle">2</view>
+      <text class="step-text">选择英雄</text>
+    </view>
+    
+    <view class="step-line {{selectedHero ? 'active' : ''}}"></view>
+    
+    <view class="step-item {{currentStep === 'position' ? 'active' : ''}}">
+      <view class="step-circle">3</view>
+      <text class="step-text">查看点位</text>
+    </view>
+  </view>
+
+  <!-- 当前选择显示 -->
+  <view class="current-selection" wx:if="{{selectedMap || selectedHero}}">
+    <view class="selection-item" wx:if="{{selectedMap}}">
+      <text class="selection-label">地图：</text>
+      <text class="selection-value">{{selectedMap.mapName}}</text>
+    </view>
+    
+    <view class="selection-item" wx:if="{{selectedHero}}">
+      <text class="selection-label">英雄：</text>
+      <text class="selection-value">{{selectedHero.heroName}}</text>
+    </view>
+    
+    <view class="selection-item" wx:if="{{selectedSide}}">
+      <text class="selection-label">攻防：</text>
+      <text class="selection-value">{{selectedSide === 'attack' ? '进攻方' : '防守方'}}</text>
+    </view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-banner" wx:if="{{error}}" bindtap="hideError">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">{{errorMessage}}</text>
+    <text class="error-close">✕</text>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    
+    <!-- 骨架屏 -->
+    <view class="skeleton-container" wx:if="{{showSkeleton}}">
+      <view class="skeleton-grid">
+        <view class="skeleton-item" wx:for="{{6}}" wx:key="index">
+          <view class="skeleton-image"></view>
+          <view class="skeleton-text"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第一步：地图选择 -->
+    <view class="map-selection" wx:if="{{currentStep === 'map' && !showSkeleton}}">
+      <view class="section-title">
+        <text>选择地图</text>
+        <text class="count-badge" wx:if="{{mapList.length > 0}}">{{mapList.length}}</text>
+      </view>
+      
+      <!-- 地图网格 -->
+      <view class="map-grid">
+        <view class="map-item" 
+              wx:for="{{mapList}}" 
+              wx:key="id"
+              bindtap="selectMap"
+              data-index="{{index}}">
+          <view class="map-image-wrapper">
+            <image class="map-image" 
+                   src="{{item.minimapUrl}}" 
+                   mode="aspectFill"
+                   lazy-load />
+            <view class="map-overlay">
+              <text class="map-name">{{item.mapName}}</text>
+              <text class="map-key">{{item.mapKey}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 加载中 -->
+      <view class="loading-indicator" wx:if="{{loading.map}}">
+        <view class="loading-spinner"></view>
+        <text>加载地图中...</text>
+      </view>
+    </view>
+
+    <!-- 第二步：英雄选择 -->
+    <view class="hero-selection" wx:if="{{currentStep === 'hero'}}">
+      <view class="section-title">
+        <text>选择英雄</text>
+        <text class="count-badge" wx:if="{{heroList.length > 0}}">{{heroList.length}}</text>
+      </view>
+      
+      <!-- 英雄网格 -->
+      <view class="hero-grid">
+        <view class="hero-item" 
+              wx:for="{{heroList}}" 
+              wx:key="id"
+              bindtap="selectHero"
+              data-index="{{index}}">
+          <view class="hero-image-wrapper">
+            <image class="hero-image" 
+                   src="{{item.avatar}}" 
+                   mode="aspectFit"
+                   lazy-load />
+            <view class="hero-type-tag {{item.typeClass}}">
+              {{item.typeLabel}}
+            </view>
+          </view>
+          <text class="hero-name">{{item.heroName}}</text>
+        </view>
+      </view>
+      
+      <!-- 加载中 -->
+      <view class="loading-indicator" wx:if="{{loading.hero}}">
+        <view class="loading-spinner"></view>
+        <text>加载英雄中...</text>
+      </view>
+    </view>
+
+    <!-- 第三步：点位列表 -->
+    <view class="position-selection" wx:if="{{currentStep === 'position'}}">
+      
+      <!-- 攻防方选择器 -->
+      <view class="side-selector">
+        <view class="section-title">
+          <text>选择攻防方</text>
+          <text class="optional-label">(可选)</text>
+        </view>
+        
+        <view class="side-options">
+          <view class="side-option {{selectedSide === item.key ? 'active' : ''}}"
+                wx:for="{{sideOptions}}"
+                wx:key="key"
+                style="border-color: {{item.color}}; {{selectedSide === item.key ? 'background-color: ' + item.color + '20;' : ''}}"
+                bindtap="selectSide"
+                data-side="{{item.key}}">
+            <text class="side-icon">{{item.icon}}</text>
+            <text class="side-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 点位列表 -->
+      <view class="position-list-section">
+        <view class="section-title">
+          <text>点位列表</text>
+          <text class="count-badge" wx:if="{{positionList.length > 0}}">{{positionList.length}}</text>
+        </view>
+
+        <!-- 加载中 -->
+        <view class="loading-indicator" wx:if="{{loading.position}}">
+          <view class="loading-spinner"></view>
+          <text>加载点位中...</text>
+        </view>
+
+        <!-- 点位列表 -->
+        <view class="position-list" wx:if="{{!loading.position}}">
+          <view class="position-item" 
+                wx:for="{{positionList}}" 
+                wx:key="id"
+                bindtap="goToPositionDetail"
+                data-index="{{index}}">
+            
+            <!-- 点位图片 -->
+            <view class="position-image-container">
+              <image class="position-image" 
+                     src="{{item.setupImage}}" 
+                     mode="aspectFill"
+                     lazy-load />
+              
+              <!-- 点位类型标签 -->
+              <view class="position-type-badge" style="background-color: {{item.typeColor}};">
+                {{item.positionType}}
+              </view>
+              
+              <!-- 攻防方标签 -->
+              <view class="position-side-badge" style="background-color: {{item.sideColor}};">
+                {{item.sideLabel}}
+              </view>
+            </view>
+
+            <!-- 点位信息 -->
+            <view class="position-info">
+              <view class="position-header">
+                <text class="position-name">{{item.positionName}}</text>
+                <view class="position-site" style="background-color: {{item.site === 'A' ? '#FF6B6B' : item.site === 'B' ? '#4ECDC4' : '#45B7D1'}};">
+                  {{item.site}}点
+                </view>
+              </view>
+
+              <view class="position-meta">
+                <view class="difficulty-stars">
+                  <text class="star {{star.filled ? 'filled' : ''}}" 
+                        wx:for="{{item.difficultyStars}}" 
+                        wx:key="index"
+                        wx:for-item="star">★</text>
+                </view>
+                <text class="view-count">{{item.viewCount || 0}}次观看</text>
+              </view>
+
+              <view class="position-description">
+                <text>{{item.description}}</text>
+              </view>
+
+              <!-- 标签 -->
+              <view class="position-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+                <text class="tag" wx:for="{{item.tags}}" wx:key="index">#{{item}}</text>
+              </view>
+            </view>
+
+            <!-- 查看按钮 -->
+            <view class="position-action">
+              <text class="action-icon">▶</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="empty-positions" wx:if="{{!loading.position && positionList.length === 0}}">
+          <text class="empty-icon">📍</text>
+          <text class="empty-text">暂无符合条件的点位</text>
+          <text class="empty-tip">试试选择其他英雄或调整攻防方</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <!-- <view class="bottom-tips" wx:if="{{currentStep === 'map'}}">
+    <text class="tip-text">💡 选择地图开始您的点位发现之旅</text>
+  </view>
+  
+  <view class="bottom-tips" wx:if="{{currentStep === 'hero'}}">
+    <text class="tip-text">🦸 选择您想学习的英雄</text>
+  </view>
+  
+  <view class="bottom-tips" wx:if="{{currentStep === 'position'}}">
+    <text class="tip-text">🎯 点击点位查看详细教学</text>
+  </view> -->
+</view>

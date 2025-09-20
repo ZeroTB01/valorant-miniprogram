@@ -1,0 +1,525 @@
+/* pages/index/index.wxss */
+
+.index-page {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+/* ===========================================
+   搜索栏
+   =========================================== */
+.search-header {
+  padding: 20rpx 30rpx;
+  background-color: var(--bg-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-tertiary);
+  border-radius: 40rpx;
+  padding: 16rpx 30rpx;
+  border: 1rpx solid var(--border-secondary);
+}
+
+.search-placeholder {
+  margin-left: 16rpx;
+  color: var(--text-tertiary);
+  font-size: 28rpx;
+}
+
+/* ===========================================
+   最近查看
+   =========================================== */
+.recent-section {
+  padding: 20rpx 0;
+  background-color: var(--bg-secondary);
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30rpx 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.view-all {
+  font-size: 26rpx;
+  color: var(--primary-red);
+}
+
+.recent-list {
+  padding: 0 30rpx;
+  white-space: nowrap;
+}
+
+.recent-item {
+  display: inline-block;
+  width: 160rpx;
+  margin-right: 20rpx;
+  text-align: center;
+}
+
+.recent-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: var(--radius-medium);
+  background-color: var(--bg-tertiary);
+  border: 2rpx solid var(--border-secondary);
+}
+
+.recent-name {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===========================================
+   分类切换
+   =========================================== */
+.category-tabs {
+  background-color: var(--bg-secondary);
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--border-secondary);
+  position: sticky;
+  top: 30rpx;
+  z-index: 99;
+}
+
+.tabs-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 60rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  padding: 16rpx 0;
+}
+
+.tab-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  transition: color 0.3s;
+}
+
+.tab-item.active .tab-text {
+  color: var(--primary-red);
+  font-weight: 600;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background-color: var(--primary-red);
+  border-radius: 3rpx;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    width: 0;
+  }
+  to {
+    width: 60rpx;
+  }
+}
+
+/* ===========================================
+   内容区域
+   =========================================== */
+.content-area {
+  padding: 30rpx;
+  min-height: 60vh;
+}
+
+/* ===========================================
+   骨架屏
+   =========================================== */
+.skeleton-container {
+  padding: 20rpx 0;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+}
+
+.skeleton-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skeleton-image {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(90deg, #1a1d21 25%, #252830 50%, #1a1d21 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: var(--radius-medium);
+}
+
+.skeleton-text {
+  width: 80%;
+  height: 32rpx;
+  background: linear-gradient(90deg, #1a1d21 25%, #252830 50%, #1a1d21 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  margin-top: 16rpx;
+  border-radius: var(--radius-small);
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ===========================================
+   筛选标签
+   =========================================== */
+.filter-tabs {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 30rpx;
+  padding: 20rpx 0;
+  overflow-x: auto;
+  justify-content: center;
+}
+
+.filter-tab {
+  padding: 16rpx 32rpx;
+  background-color: var(--bg-tertiary);
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all 0.3s;
+  border: 2rpx solid transparent;
+}
+
+.filter-tab.active {
+  background-color: rgba(255, 70, 84, 0.1);
+  color: var(--primary-red);
+  border-color: var(--primary-red);
+  font-weight: 500;
+}
+
+.filter-tab:active {
+  transform: scale(0.95);
+}
+
+/* ===========================================
+   英雄列表
+   =========================================== */
+.hero-container {
+  animation: fadeIn 0.3s ease;
+  margin-top: 20rpx;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.hero-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.hero-item:active {
+  transform: scale(0.95);
+}
+
+.hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1d21 0%, #0f1419 100%);
+  border: 2rpx solid var(--border-secondary);
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hero-type-tag {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-small);
+  font-size: 20rpx;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+}
+
+.hero-type-duelist {
+  background-color: rgba(255, 70, 84, 0.9);
+  color: #fff;
+}
+
+.hero-type-sentinel {
+  background-color: rgba(0, 245, 255, 0.9);
+  color: #000;
+}
+
+.hero-type-controller {
+  background-color: rgba(189, 147, 249, 0.9);
+  color: #fff;
+}
+
+.hero-type-initiator {
+  background-color: rgba(255, 215, 0, 0.9);
+  color: #000;
+}
+
+.hero-name {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ===========================================
+   地图列表
+   =========================================== */
+.map-container {
+  animation: fadeIn 0.3s ease;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.map-item {
+  position: relative;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  transition: transform 0.3s;
+  aspect-ratio: 16/9;
+}
+
+.map-item:active {
+  transform: scale(0.95);
+}
+
+.map-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  padding: 30rpx 20rpx 20rpx;
+}
+
+.map-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4rpx;
+}
+
+.map-key {
+  display: block;
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+}
+
+/* ===========================================
+   武器列表
+   =========================================== */
+.weapon-container {
+  animation: fadeIn 0.3s ease;
+  margin-top: 20rpx;
+}
+
+.weapon-groups {
+  margin-bottom: 40rpx;
+}
+
+.weapon-group {
+  margin-bottom: 40rpx;
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.group-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.group-count {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  background-color: var(--bg-tertiary);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.weapon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.weapon-item {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-medium);
+  padding: 20rpx;
+  border: 1rpx solid var(--border-secondary);
+  transition: all 0.3s;
+}
+
+.weapon-item:active {
+  transform: scale(0.95);
+  border-color: var(--primary-red);
+}
+
+.weapon-image-wrapper {
+  width: 100%;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.weapon-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.weapon-name {
+  display: block;
+  font-size: 26rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+
+.weapon-price {
+  display: block;
+  font-size: 24rpx;
+  color: var(--accent-gold);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ===========================================
+   查看全部按钮
+   =========================================== */
+.view-all-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-medium);
+  border: 2rpx dashed var(--border-secondary);
+  transition: all 0.3s;
+}
+
+.view-all-btn:active {
+  background-color: var(--bg-tertiary);
+  border-color: var(--primary-red);
+}
+
+.view-all-btn text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.view-all-btn .arrow {
+  margin-left: 10rpx;
+  font-size: 32rpx;
+  color: var(--primary-red);
+}
+
+/* ===========================================
+   加载提示
+   =========================================== */
+.loading-tip {
+  display: flex;
+  justify-content: center;
+  padding: 40rpx;
+  color: var(--text-tertiary);
+  font-size: 26rpx;
+}
+
+/* ===========================================
+   动画效果
+   =========================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

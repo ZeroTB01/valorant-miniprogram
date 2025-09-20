@@ -1,0 +1,385 @@
+/* pages/profile/profile.wxss */
+
+.profile-page {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  padding-bottom: 40rpx;
+}
+
+/* ===========================================
+   用户信息区域
+   =========================================== */
+.user-section {
+  background: linear-gradient(135deg, #1E2328 0%, #2A2E34 100%);
+  padding: 40rpx 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.user-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400rpx;
+  height: 400rpx;
+  background: radial-gradient(circle, rgba(255, 70, 84, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* 未登录状态 */
+.login-box {
+  text-align: center;
+  padding: 60rpx 0;
+  position: relative;
+  z-index: 1;
+}
+
+.app-logo {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 40rpx;
+}
+
+.login-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.login-desc {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 60rpx;
+}
+
+.btn-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 12rpx;
+}
+
+/* 已登录状态 */
+.user-info {
+  position: relative;
+  z-index: 1;
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--primary-red);
+  margin-right: 30rpx;
+}
+
+.user-detail {
+  flex: 1;
+}
+
+.user-name {
+  display: flex;
+  align-items: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+}
+
+.guest-tag {
+  display: inline-block;
+  margin-left: 16rpx;
+  padding: 4rpx 16rpx;
+  background-color: var(--accent-gold);
+  color: #000;
+  font-size: 22rpx;
+  font-weight: 500;
+  border-radius: 20rpx;
+}
+
+.user-id {
+  font-size: 26rpx;
+  color: var(--text-tertiary);
+}
+
+.edit-btn {
+  padding: 12rpx 24rpx;
+  background-color: var(--bg-tertiary);
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  transition: all 0.3s;
+}
+
+.edit-btn:active {
+  background-color: var(--primary-red);
+  color: #fff;
+}
+
+/* 统计数据 */
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20rpx;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-medium);
+  transition: all 0.3s;
+}
+
+.stat-item:active {
+  background-color: rgba(255, 70, 84, 0.2);
+}
+
+.stat-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--primary-red);
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 游客提示 */
+.guest-tip {
+  margin-top: 30rpx;
+  padding: 20rpx;
+  background-color: rgba(255, 215, 0, 0.1);
+  border-radius: var(--radius-medium);
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.guest-tip .link {
+  color: var(--primary-red);
+  text-decoration: underline;
+  margin-left: 8rpx;
+}
+
+/* ===========================================
+   收藏夹快速入口
+   =========================================== */
+.folder-section {
+  padding: 30rpx 0;
+  background-color: var(--bg-secondary);
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30rpx 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.view-all {
+  font-size: 26rpx;
+  color: var(--primary-red);
+}
+
+.folder-list {
+  padding: 0 30rpx;
+  white-space: nowrap;
+}
+
+.folder-item {
+  display: inline-block;
+  width: 200rpx;
+  padding: 20rpx;
+  margin-right: 20rpx;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-medium);
+  border: 1rpx solid var(--border-secondary);
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.folder-item:active {
+  border-color: var(--primary-red);
+  transform: scale(0.95);
+}
+
+.folder-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin: 0 auto 16rpx;
+}
+
+.folder-icon image {
+  width: 100%;
+  height: 100%;
+}
+
+.folder-name {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-count {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+/* ===========================================
+   功能菜单
+   =========================================== */
+.menu-section {
+  background-color: var(--bg-secondary);
+  margin-bottom: 20rpx;
+  padding: 10rpx 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  transition: background-color 0.3s;
+}
+
+.menu-item:active {
+  background-color: var(--bg-tertiary);
+}
+
+.menu-item:not(:last-child) {
+  border-bottom: 1rpx solid var(--border-secondary);
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.menu-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 24rpx;
+}
+
+.menu-info {
+  flex: 1;
+}
+
+.menu-title {
+  display: block;
+  font-size: 30rpx;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+}
+
+.menu-desc {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: var(--text-tertiary);
+}
+
+/* ===========================================
+   设置选项
+   =========================================== */
+.settings-section {
+  background-color: var(--bg-secondary);
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.settings-section .section-title {
+  margin-bottom: 30rpx;
+  padding-left: 0;
+  border-left: none;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+}
+
+.setting-item:not(:last-child) {
+  border-bottom: 1rpx solid var(--border-secondary);
+}
+
+.setting-label {
+  font-size: 30rpx;
+  color: var(--text-primary);
+}
+
+.setting-switch {
+  transform: scale(0.8);
+}
+
+.setting-picker {
+  flex: 1;
+  text-align: right;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.picker-arrow {
+  margin-left: 8rpx;
+  color: var(--text-tertiary);
+}
+
+/* ===========================================
+   退出登录
+   =========================================== */
+.logout-section {
+  padding: 0 30rpx;
+  margin: 40rpx 0;
+}
+
+/* ===========================================
+   版本信息
+   =========================================== */
+.version-info {
+  text-align: center;
+  padding: 40rpx;
+  color: var(--text-tertiary);
+  font-size: 24rpx;
+}
+
+.version-info .copyright {
+  display: block;
+  margin-top: 8rpx;
+}
